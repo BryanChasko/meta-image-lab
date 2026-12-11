@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "model": "meta-muse-ember-image (caller-asserted muse-ember-1.0)",
+  "status": "planned",
+  "rules": {
+    "no_live_calls_in_check": true,
+    "fixtures_before_real_tasks": true,
+    "live_calls_require_execute": true,
+    "run_once": true,
+    "dry_run_default": true,
+    "task_qualification": "base-fail-reference-pass"
+  },
+  "tracks": [
+    {
+      "id": "meta-image-fixture-plan",
+      "model": "meta-muse-ember-image",
+      "seed": 20261213,
+      "repository": "BryanChasko/meta-image-lab",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "a dry-run plan for the fixture prompt produces wordless c1..c3 candidate rows with relative workspaces and writes nothing",
+      "metrics": ["passed", "wall_s", "candidates", "cost_usd"]
+    },
+    {
+      "id": "meta-image-budget-gate",
+      "model": "meta-muse-ember-image",
+      "seed": 20261213,
+      "repository": "BryanChasko/meta-image-lab",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "decide() allows under caps and denies at the figure cap, the post cap, either usd cap, and for unknown models, counting in-flight candidates as reserved",
+      "metrics": ["passed", "wall_s", "denies", "cost_usd"]
+    },
+    {
+      "id": "meta-image-ledger-identity",
+      "model": "meta-muse-ember-image",
+      "seed": 20261213,
+      "repository": "BryanChasko/meta-image-lab",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "a ledger row records the content-hash identity with assumed true and determinism not proven, relative paths only; the check rejects absolute paths",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "prompt_sha256",
+        "output_sha256",
+        "cost_usd"
+      ]
+    }
+  ]
+}
